@@ -1,34 +1,56 @@
-# this will deploy the safe / secure / tested app to Prod server
+# =====================================================================
+# Goal: Deploy the safe, secure & tested application to Production EC2
+# =====================================================================
+
+# Workflow Name
 name: Deploy To Server
 
+# Trigger: This workflow is called from another workflow
 on:
   workflow_call:
 
+# Jobs
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
+    # Environment Variables
     env:
-      DOCKERHUB_USER: ${{ vars.DOCKERHUB_USERNAME }}
+      DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
       DOCKER_TAG: ${{ github.sha }}
 
     steps:
+      # Step 1: Checkout Repository
       - name: Checkout Code
         uses: actions/checkout@v7
 
-      - name: SSH to Prod server & create app folder
+      # Step 2: Prepare Production EC2
+      - name: Prepare Production Server
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.EC2_SSH_HOST }}
           username: ${{ secrets.EC2_SSH_USER }}
           key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
           script: |
-            echo "Installing required packages & folders"
-            sudo apt-get update && sudo apt-get install docker.io docker-compose-v2 -y
-            sudo usermod -aG docker $USER
-            mkdir -p devops
+            echo "Preparing Production Server"
 
-      - name: Copy the docker-compose file
+            # Update package repository
+            sudo apt-get update
+
+            # Install Docker and Docker Compose
+            sudo apt-get install -y docker.io docker-compose-v2
+
+            # Start Docker service
+            sudo systemctl enable --now docker
+
+            # Add current user to Docker group
+            sudo usermod -aG docker $USER
+
+            # Create application directory
+            mkdir -p ~/devops
+
+      # Step 3: Copy Docker Compose File
+      - name: Copy Docker Compose File
         uses: appleboy/scp-action@v1
         with:
           host: ${{ secrets.EC2_SSH_HOST }}
@@ -37,16 +59,43 @@ jobs:
           source: docker-compose.yml
           target: ~/devops
 
-      - name: SSH to Prod server & run the app
+      # Step 4: SSH into Production EC2 and Deploy Application
+      - name: Deploy Application
         uses: appleboy/ssh-action@v1.0.3
+
+        # Pass GitHub variables and secrets to remote SSH session
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKER_TAG: ${{ github.sha }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+
         with:
           host: ${{ secrets.EC2_SSH_HOST }}
           username: ${{ secrets.EC2_SSH_USER }}
           key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
-          script: |
-            echo "Running App"
 
-            export DOCKERHUB_USER=${{ vars.DOCKERHUB_USERNAME }}
-            export DOCKER_TAG=${{ github.sha }}
-            echo ${{ secrets.DOCKERHUB_TOKEN }} | docker login --username ${{ vars.DOCKERHUB_USERNAME }} --password-stdin
-            cd ~/devops && docker compose down && docker compose up -d --build --force-recreate --pull always
+          # Forward environment variables to remote server
+          envs: DOCKERHUB_USERNAME,DOCKER_TAG,DOCKERHUB_TOKEN
+
+          script: |
+            echo "Deploying Application to Production"
+
+            # Login to Docker Hub
+            echo "$DOCKERHUB_TOKEN" | sudo docker login \
+              --username "$DOCKERHUB_USERNAME" --password-stdin
+
+            # Navigate to application directory
+            cd ~/devops
+
+            # Pull the exact Docker image built by CI
+            sudo env DOCKERHUB_USERNAME="$DOCKERHUB_USERNAME" \
+              DOCKER_TAG="$DOCKER_TAG" docker compose pull
+
+            # Start application using the pulled image
+            sudo env DOCKERHUB_USERNAME="$DOCKERHUB_USERNAME" \
+              DOCKER_TAG="$DOCKER_TAG" docker compose up -d --force-recreate
+
+            echo "Application deployed successfully"
+
+            # Show running containers
+            sudo docker ps

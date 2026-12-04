@@ -1,6 +1,6 @@
 services:
-
-  web:
+  frontend:
     image: ${DOCKERHUB_USERNAME}/python-app:${DOCKER_TAG}
     ports:
       - "80:80"
+    restart: unless-stopped

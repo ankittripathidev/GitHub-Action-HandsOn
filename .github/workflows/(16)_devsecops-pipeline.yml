@@ -42,8 +42,8 @@ jobs:
     secrets: inherit
 
   # CD: Deploy to Production
-  # deploy:
-  #   needs:
-  #     - trivy-scan
-  #   uses: ./.github/workflows/(15)_deploy-to-server.yml
-  #   secrets: inherit
+  deploy:
+    needs:
+      - trivy-scan
+    uses: ./.github/workflows/(15)_deploy-to-server.yml
+    secrets: inherit

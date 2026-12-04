@@ -2,13 +2,12 @@ FROM python:3.14-slim
 
 WORKDIR /app
 
-# Update Debian packages
-RUN apt-get update && apt-get upgrade -y \
-    && rm -rf /var/lib/apt/lists/*
-
 COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
+
+# Remove stale third-party SBOM
+RUN rm -f /usr/local/lib/python3.14/site-packages/pip/_vendor/bom.cdx.json
 
 COPY . .
 

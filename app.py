@@ -15,6 +15,6 @@ def health():
     return 'Server is up and running'
 
 
-@app.route('/static-page')
+@app.route('/static')
 def static_page():
-    return app.send_static_file('index.html')
+    return send_file('index.html')

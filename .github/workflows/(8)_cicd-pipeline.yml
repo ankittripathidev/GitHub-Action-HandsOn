@@ -8,18 +8,17 @@ jobs:
     uses: ./.github/workflows/(4)_code-clone.yml
 
   build:
-    needs: 
+    needs:
       - code-clone
     uses: ./.github/workflows/(5)_build.yml
 
   tests:
-    needs: 
+    needs:
       - build
     uses: ./.github/workflows/(6)_tests.yml
 
   deploy:
-    needs: 
+    needs:
       - build
       - tests
     uses: ./.github/workflows/(7)_deploy.yml
-  

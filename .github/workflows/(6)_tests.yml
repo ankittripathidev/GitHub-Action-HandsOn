@@ -2,22 +2,22 @@
 name: Tests
 
 on:
-    workflow_call:
+  workflow_call:
 
 jobs:
-    test:
-        runs-on: ubuntu-latest
-        steps:
-            - name: checkout code
-              uses: actions/checkout@v7
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v7
 
-            - name: setup python
-              uses: actions/setup-python@v5
-              with:
-                python-version: 3.13
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.15
 
-            - name: install dependencies
-              run: pip install -r requirements.txt
+      - name: install dependencies
+        run: pip install -r requirements.txt
 
-            - name: run tests
-              run: pytest test_app.py -v
+      - name: run tests
+        run: pytest test_app.py -v

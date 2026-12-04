@@ -2,8 +2,9 @@ FROM python:3.14-slim
 
 WORKDIR /app
 
-# Update OS packages
-RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+# Update Debian packages
+RUN apt-get update && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
 

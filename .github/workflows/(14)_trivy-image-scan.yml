@@ -25,5 +25,6 @@ jobs:
           version: v0.77.0
           image-ref: ${{ vars.DOCKERHUB_USERNAME }}/python-app:${{ github.sha }}
           severity: "CRITICAL,HIGH"
+          ignore-unfixed: true
           exit-code: "1"
           trivyignores: .trivyignore

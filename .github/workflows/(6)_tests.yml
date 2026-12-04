@@ -1,0 +1,30 @@
+# Run pytest on the Flask app
+name: Tests
+
+on:
+    workflow_call:
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout code
+              uses: actions/checkout@v7
+
+            - name: setup python
+              uses: actions/setup-python@v5
+              with:
+                python-version: "3.13"
+
+            - name: install dependencies
+              run: pip install -r requirements.txt
+
+
+            - name: Install Linter
+              run: pip install ruff
+
+            - name: Check all files for linting
+              run: ruff check .
+
+            - name: run tests
+              run: pytest test_app.py -v

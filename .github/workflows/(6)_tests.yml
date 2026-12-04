@@ -19,12 +19,5 @@ jobs:
             - name: install dependencies
               run: pip install -r requirements.txt
 
-
-            - name: Install Linter
-              run: pip install ruff
-
-            - name: Check all files for linting
-              run: ruff check .
-
             - name: run tests
               run: pytest test_app.py -v

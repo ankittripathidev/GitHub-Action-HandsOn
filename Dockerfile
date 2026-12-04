@@ -1,3 +1,11 @@
+# ---- build stage ----
+FROM python:3.14-slim AS builder
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir pip==26.2.2 \
+ && pip install --no-cache-dir --prefix=/install -r requirements.txt
+
+# ---- final stage ----
 FROM python:3.14-slim
 WORKDIR /app
 

@@ -1,21 +1,15 @@
-FROM python:3.14-slim
-
+# ---- build stage ----
+FROM python:3.14-slim AS builder
 WORKDIR /app
-
-RUN apt-get update \
-    && apt-get upgrade -y --no-install-recommends \
-       libssl3t64 \
-       openssl \
-       openssl-provider-legacy \
-       libzstd1 \
-    && rm -rf /var/lib/apt/lists/*
-
 COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip \
+ && pip install --no-cache-dir --prefix=/install -r requirements.txt
 
-RUN pip install --no-cache-dir -r requirements.txt
-
+# ---- final stage ----
+FROM python:3.14-slim
+WORKDIR /app
+COPY --from=builder /install /usr/local
 COPY . .
-
-EXPOSE 80
-
-CMD ["gunicorn", "--bind", "0.0.0.0:80", "app:app"]
+# remove build tooling the app doesn't need at runtime
+RUN pip uninstall -y pip setuptools wheel || true
+CMD ["gunicorn", "-b", "0.0.0.0:5000", "app:app"]

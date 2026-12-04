@@ -1,0 +1,28 @@
+# Workflow Name
+name: Hello 
+
+
+# Workflow_dispatch:- Allows you to trigger the workflow manually from the GitHub Actions tab
+on:
+  workflow_dispatch:
+
+
+# Jobs:- Defines what the workflow should do
+jobs:
+
+  # Job-1 greet:- This is the name of the job
+  greet:
+    # This is github runner, each job runs on a runner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Say hello to Users
+        run: echo "Hello Dosto"
+
+  # Job-2 
+  details:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: version of python, docker, etc
+        run: docker --version && python --version

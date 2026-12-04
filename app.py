@@ -9,7 +9,7 @@ app = Flask(__name__)
 def hello_world():
     return render_template('index.html')
 
-    
+
 @app.route('/static')
 def static_page():
     return send_file('index.html')

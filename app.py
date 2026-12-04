@@ -13,3 +13,8 @@ def hello_world():
 @app.route('/health')
 def health():
     return 'Server is up and running'
+
+
+@app.route('/static-page')
+def static_page():
+    return app.send_static_file('index.html')

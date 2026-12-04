@@ -1,0 +1,25 @@
+name: CICD Pipeline
+
+on:
+  push:
+
+jobs:
+  code-clone:
+    uses: ./.github/workflows/(4)_code-clone.yml
+
+  build:
+    needs: 
+      - code-clone
+    uses: ./.github/workflows/(5)_build.yml
+
+  tests:
+    needs: 
+      - build
+    uses: ./.github/workflows/(6)_tests.yml
+
+  deploy:
+    needs: 
+      - build
+      - tests
+    uses: ./.github/workflows/(7)_deploy.yml
+  

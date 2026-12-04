@@ -6,9 +6,6 @@ COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Remove stale third-party SBOM
-RUN rm -f /usr/local/lib/python3.14/site-packages/pip/_vendor/bom.cdx.json
-
 COPY . .
 
 EXPOSE 80

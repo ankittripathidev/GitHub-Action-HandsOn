@@ -38,7 +38,7 @@ jobs:
   trivy-scan:
     needs:
       - build
-    uses: ./.github/workflows/(14)_image-scan.yml
+    uses: ./.github/workflows/(14)_trivy-image-scan.yml
     secrets: inherit
 
   # CD: Deploy to Production

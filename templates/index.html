@@ -3,115 +3,579 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DevOps Zero To Hero</title>
-
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
-        color: #e0e0e0;
-      }
-
-      .container {
-        text-align: center;
-        padding: 2rem;
-        max-width: 640px;
-      }
-
-      h1 {
-        font-size: 2.5rem;
-        background: linear-gradient(90deg, #00d2ff, #7b2ff7);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 0.5rem;
-      }
-
-      .badge {
-        display: inline-block;
-        margin: 1rem 0;
-        padding: 0.4rem 1.2rem;
-        border: 1px solid #7b2ff7;
-        border-radius: 999px;
-        font-size: 0.9rem;
-        color: #c4b5fd;
-      }
-
-      .pipeline {
-        margin-bottom: 1.5rem;
-        font-size: 0.9rem;
-        color: #9ca3af;
-      }
-
-      .cards {
-        display: flex;
-        gap: 1rem;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-
-      .card {
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 12px;
-        padding: 1.4rem;
-        min-width: 150px;
-      }
-
-      .card span {
-        display: block;
-        font-size: 0.7rem;
-        color: #9ca3af;
-        margin-bottom: 0.4rem;
-        letter-spacing: 0.1em;
-      }
-
-      .card strong {
-        font-size: 1.2rem;
-        color: #f9fafb;
-      }
-    </style>
+    <meta
+      name="description"
+      content="Developer Advocate • DevOps • AWS • Kubernetes • Agentic AI. Building AnkitTripathiDev."
+    />
+    <meta name="theme-color" content="#0b0f19" />
+    <title>Ankit Tripathi • AnkitTripathiDev</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
-    <div class="container">
-      <h1>DevOps Zero To Hero [DevSecOps Live]</h1>
-      <div class="badge">Josh Batch 10 (USA Edition BOOOM)</div>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+    <div class="grain"></div>
 
-      <div class="pipeline">
-        Built • Tested • Linted • Deployed via GitHub Actions
-      </div>
+    <!-- NAV -->
+    <div class="nav-wrap">
+      <div class="container nav">
+        <a class="brand" href="#top" aria-label="Home">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Ankit Tripathi</h1>
+            <p>AnkitTripathiDev • DevOps • AWS • Agentic AI</p>
+          </div>
+        </a>
 
-      <div class="cards">
-        <div class="card">
-          <span>Framework</span>
-          <strong>Flask 3.1</strong>
+        <div class="links" aria-label="Navigation links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#talks">Talks</a>
+          <a href="#content">Content</a>
+          <a href="#contact">Contact</a>
         </div>
 
-        <div class="card">
-          <span>Runtime</span>
-          <strong>Python 3.14</strong>
-        </div>
-
-        <div class="card">
-          <span>Deploy</span>
-          <strong>AWS ECS</strong>
-        </div>
-
-        <div class="card">
-          <span>CI/CD</span>
-          <strong>GitHub Actions</strong>
+        <div class="cta">
+          <span class="pill">Open to: Talks • Collabs • Workshops</span>
+          <a class="btn primary" href="#contact">
+            <span>Let’s build</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </div>
+
+    <!-- HERO -->
+    <main id="top" class="container hero">
+      <section class="grid" style="padding-bottom: 0">
+        <div class="hero-left">
+          <div class="kicker">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="pill">Developer Advocate • Educator • Founder</span>
+            <span class="pill">AWS • Kubernetes • Platform Engineering</span>
+          </div>
+
+          <h2 class="title">
+            I help engineers go from
+            <span style="color: rgba(255, 122, 24, 0.95)">Zero</span> to
+            <span style="color: rgba(74, 163, 255, 0.95)">Hero</span> in DevOps
+            — with JOSH - real projects, real systems.
+          </h2>
+
+          <p class="subtitle">
+            Building <b>AnkitTripathiDev</b> — a community-first learning brand
+            for DevOps, Cloud, and modern delivery. I speak, teach, and ship
+            production-ready workflows: CI/CD, Kubernetes, security gates, and
+            agentic automation.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects"
+              >View projects <span aria-hidden="true">→</span></a
+            >
+            <a class="btn" href="#content"
+              >Watch content <span aria-hidden="true">▶</span></a
+            >
+            <a class="btn" href="#contact"
+              >Invite for a talk <span aria-hidden="true">🎤</span></a
+            >
+          </div>
+
+          <div class="hero-stats" aria-label="Highlights">
+            <div class="stat">
+              <b>5K+ YouTube</b>
+              <span>AnkitTripathiDev learners</span>
+            </div>
+            <div class="stat">
+              <b>5K+ LinkedIn</b>
+              <span>Tech community network</span>
+            </div>
+            <div class="stat">
+              <b>10+ Batches</b>
+              <span>Mentorship + paid cohorts</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="card">
+            <div class="profile">
+              <div class="avatar" aria-hidden="true"></div>
+              <div>
+                <h3>Ankit Tripathi</h3>
+                <p>Founder, AnkitTripathiDev • DevRel • DevOps & Cloud</p>
+              </div>
+            </div>
+
+            <div class="mini">
+              <div class="row">
+                <span>Signature series</span>
+                <b>DevOps – Zero To Hero</b>
+              </div>
+              <div class="row">
+                <span>Current obsession</span>
+                <b>Production Kubernetes + Observability</b>
+              </div>
+              <div class="row">
+                <span>Next frontier</span>
+                <b>Agentic AI for DevOps workflows</b>
+              </div>
+              <div class="row">
+                <span>Style</span>
+                <b>Simple, hands-on, no fluff</b>
+              </div>
+
+              <div class="hero-actions" style="margin-top: 2px">
+                <a class="btn" href="#contact"
+                  >Work with me <span aria-hidden="true">🤝</span></a
+                >
+                <a class="btn" href="#about"
+                  >Read bio <span aria-hidden="true">↓</span></a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="section-head">
+          <div>
+            <h2>About</h2>
+            <p>Short story. Big mission. Long-term mindset.</p>
+          </div>
+          <span class="pill">Based in India • Global audience</span>
+        </div>
+
+        <div class="grid">
+          <div class="card pad" style="grid-column: 1 / span 7">
+            <p class="subtitle" style="margin-top: 0">
+              I’m a DevOps educator & DevRel professional, known for making
+              complex topics feel easy — without dumbing them down. My focus is
+              building engineers who can ship: <b>CI/CD</b>, <b>Kubernetes</b>,
+              <b>AWS</b>, security gates, and real observability.
+            </p>
+            <p class="subtitle">
+              I’ve helped thousands of learners (freshers + experienced) improve
+              resumes, crack interviews, and build portfolio-grade projects. My
+              north-star is simple: <b>turn learning into leverage</b> — in
+              career, confidence, and income.
+            </p>
+
+            <div class="chips" style="margin-top: 14px">
+              <span class="chip">Community-first teaching</span>
+              <span class="chip">Hands-on projects</span>
+              <span class="chip">Career clarity</span>
+              <span class="chip">Modern DevOps mindset</span>
+              <span class="chip">Builder energy</span>
+            </div>
+          </div>
+
+          <div class="card pad" style="grid-column: 8 / span 5">
+            <div class="section-head" style="margin-bottom: 10px">
+              <h2 style="font-size: 18px">What I bring</h2>
+              <p>For teams & audiences</p>
+            </div>
+
+            <div class="timeline">
+              <div class="step">
+                <div class="num">1</div>
+                <div>
+                  <b>Clarity-first engineering</b>
+                  <span>Break messy systems into shippable steps.</span>
+                </div>
+              </div>
+              <div class="step">
+                <div class="num">2</div>
+                <div>
+                  <b>Production patterns</b>
+                  <span
+                    >CI/CD, GitOps, security gates, and reliability
+                    basics.</span
+                  >
+                </div>
+              </div>
+              <div class="step">
+                <div class="num">3</div>
+                <div>
+                  <b>Developer experience</b>
+                  <span
+                    >Make tools lovable. Reduce friction. Increase output.</span
+                  >
+                </div>
+              </div>
+              <div class="step">
+                <div class="num">4</div>
+                <div>
+                  <b>Storytelling that converts</b>
+                  <span>Talks, workshops, content — built for outcomes.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <div class="section-head">
+          <div>
+            <h2>Skills</h2>
+            <p>Tech I use to build and teach production reality.</p>
+          </div>
+          <span class="pill">DevOps • Cloud • Platform • AI</span>
+        </div>
+
+        <div class="grid">
+          <div class="card pad" style="grid-column: 1 / span 6">
+            <h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 850">
+              Cloud & Kubernetes
+            </h3>
+            <div class="chips">
+              <span class="chip">AWS (EKS, IAM, VPC, S3)</span>
+              <span class="chip">Kubernetes</span>
+              <span class="chip">Helm</span>
+              <span class="chip">Argo CD (GitOps)</span>
+              <span class="chip">Terraform</span>
+            </div>
+          </div>
+
+          <div class="card pad" style="grid-column: 7 / span 6">
+            <h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 850">
+              CI/CD & Security
+            </h3>
+            <div class="chips">
+              <span class="chip">GitHub Actions</span>
+              <span class="chip">Jenkins</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Trivy</span>
+              <span class="chip">OWASP Dependency Check</span>
+              <span class="chip">SonarQube Quality Gates</span>
+            </div>
+          </div>
+
+          <div class="card pad" style="grid-column: 1 / span 12">
+            <h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 850">
+              Observability & Agentic Automation
+            </h3>
+            <div class="chips">
+              <span class="chip">Prometheus</span>
+              <span class="chip">Grafana</span>
+              <span class="chip">Logging/Tracing basics</span>
+              <span class="chip"
+                >Agentic AI for DevOps (tools + workflows)</span
+              >
+              <span class="chip">Automation mindset</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="projects">
+        <div class="section-head">
+          <div>
+            <h2>Featured Projects</h2>
+            <p>Portfolio-worthy systems with real DevOps depth.</p>
+          </div>
+          <span class="pill">Swap these with your real links</span>
+        </div>
+
+        <div class="grid">
+          <a class="card pad" href="#" style="grid-column: 1 / span 4">
+            <div class="proj">
+              <div class="tagrow">
+                <span class="tag">EKS</span><span class="tag">GitOps</span
+                ><span class="tag">Observability</span>
+              </div>
+              <h3>Kubernetes → Production Blueprint</h3>
+              <p>
+                Terraform + EKS setup, Helm add-ons, GitOps CD, and monitoring —
+                designed like a real platform.
+              </p>
+              <div class="footer">
+                <span class="pill">Case study</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="card pad" href="#" style="grid-column: 5 / span 4">
+            <div class="proj">
+              <div class="tagrow">
+                <span class="tag">CI/CD</span><span class="tag">Security</span
+                ><span class="tag">Quality Gates</span>
+              </div>
+              <h3>Secure CI Pipeline System</h3>
+              <p>
+                Build → scan → gate → publish → deploy flow with Trivy + OWASP +
+                SonarQube quality gates.
+              </p>
+              <div class="footer">
+                <span class="pill">Repo</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="card pad" href="#" style="grid-column: 9 / span 4">
+            <div class="proj">
+              <div class="tagrow">
+                <span class="tag">Agentic AI</span
+                ><span class="tag">DevOps</span
+                ><span class="tag">Automation</span>
+              </div>
+              <h3>AI DevOps Helper</h3>
+              <p>
+                Automate routine DevOps tasks with tool-using agents: triage,
+                docs, and runbook generation.
+              </p>
+              <div class="footer">
+                <span class="pill">Demo</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- TALKS -->
+      <section id="talks">
+        <div class="section-head">
+          <div>
+            <h2>Talks & Workshops</h2>
+            <p>
+              High-energy sessions that move people from theory to shipping.
+            </p>
+          </div>
+          <span class="pill"
+            >Invite me • Keynotes • Colleges • Communities</span
+          >
+        </div>
+
+        <div class="grid">
+          <div class="card pad" style="grid-column: 1 / span 6">
+            <h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 850">
+              Popular session themes
+            </h3>
+            <div class="timeline">
+              <div class="step">
+                <div class="num">A</div>
+                <div>
+                  <b>DevOps Roadmap 2026</b
+                  ><span>What to learn, what to build, how to stand out.</span>
+                </div>
+              </div>
+              <div class="step">
+                <div class="num">B</div>
+                <div>
+                  <b>Kubernetes for Real Teams</b
+                  ><span>From pods to production patterns.</span>
+                </div>
+              </div>
+              <div class="step">
+                <div class="num">C</div>
+                <div>
+                  <b>Modern CI/CD + DevSecOps</b
+                  ><span>Quality gates, vulnerability scanning, GitOps.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card pad" style="grid-column: 7 / span 6">
+            <h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 850">
+              Why audiences love it
+            </h3>
+            <div class="chips">
+              <span class="chip">Hands-on, not slides-only</span>
+              <span class="chip">Beginner-friendly clarity</span>
+              <span class="chip">Production examples</span>
+              <span class="chip">Actionable takeaways</span>
+              <span class="chip">Career angle included</span>
+            </div>
+            <p class="subtitle" style="margin-top: 12px">
+              Want a session tailored to your audience (college / fresher / team
+              / leadership)? Ping me.
+            </p>
+            <div class="hero-actions" style="margin-top: 12px">
+              <a class="btn primary" href="#contact"
+                >Request a session <span aria-hidden="true">→</span></a
+              >
+              <a class="btn" href="#projects"
+                >See builds <span aria-hidden="true">🧩</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTENT -->
+      <section id="content">
+        <div class="section-head">
+          <div>
+            <h2>Content Engine</h2>
+            <p>YouTube + LinkedIn + Community — consistent value.</p>
+          </div>
+          <span class="pill">AnkitTripathiDev</span>
+        </div>
+
+        <div class="grid">
+          <div class="card pad" style="grid-column: 1 / span 4">
+            <h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 850">
+              YouTube
+            </h3>
+            <p class="subtitle">
+              Long-form tutorials, one-shots, and project builds for DevOps &
+              Cloud.
+            </p>
+            <div class="chips" style="margin-top: 12px">
+              <span class="chip">DevOps One Shot</span>
+              <span class="chip">Kubernetes</span>
+              <span class="chip">AWS</span>
+            </div>
+          </div>
+
+          <div class="card pad" style="grid-column: 5 / span 4">
+            <h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 850">
+              LinkedIn
+            </h3>
+            <p class="subtitle">
+              Storytelling + practical posts that convert attention into action.
+            </p>
+            <div class="chips" style="margin-top: 12px">
+              <span class="chip">Career growth</span>
+              <span class="chip">DevOps tips</span>
+              <span class="chip">Build-in-public</span>
+            </div>
+          </div>
+
+          <div class="card pad" style="grid-column: 9 / span 4">
+            <h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 850">
+              Community
+            </h3>
+            <p class="subtitle">
+              Weekly engagement, builder rewards, and project-driven learning.
+            </p>
+            <div class="chips" style="margin-top: 12px">
+              <span class="chip">Challenges</span>
+              <span class="chip">Mentorship</span>
+              <span class="chip">Review culture</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="section-head">
+          <div>
+            <h2>Contact</h2>
+            <p>
+              Let’s collaborate — workshops, consulting, product dev, or
+              community partnerships.
+            </p>
+          </div>
+          <span class="pill">Fast replies • Clear outcomes</span>
+        </div>
+
+        <div class="grid">
+          <div class="card pad" style="grid-column: 1 / span 7">
+            <form
+              onsubmit="
+                event.preventDefault();
+                alert(
+                  'Form demo only. Connect this to your backend or a form service.',
+                );
+              "
+            >
+              <div class="contact">
+                <input class="field" placeholder="Your name" required />
+                <input
+                  class="field"
+                  placeholder="Email"
+                  type="email"
+                  required
+                />
+              </div>
+              <div style="height: 12px"></div>
+              <input
+                class="field"
+                placeholder="What do you want to build together?"
+                required
+              />
+              <div style="height: 12px"></div>
+              <textarea
+                class="field"
+                placeholder="Tell me the context: audience / goal / timeline / budget..."
+              ></textarea>
+              <div style="height: 12px"></div>
+              <button class="btn primary" type="submit">
+                Send message <span aria-hidden="true">→</span>
+              </button>
+              <span
+                style="
+                  display: inline-block;
+                  margin-left: 10px;
+                  color: var(--muted);
+                  font-size: 12.5px;
+                "
+              >
+                Tip: Replace this with Formspree / Google Form / your API.
+              </span>
+            </form>
+          </div>
+
+          <div class="card pad" style="grid-column: 8 / span 5">
+            <h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 850">
+              Quick links
+            </h3>
+            <div class="timeline">
+              <a class="step" href="#">
+                <div class="num">Y</div>
+                <div><b>YouTube</b><span>AnkitTripathiDev channel</span></div>
+              </a>
+              <a class="step" href="#">
+                <div class="num">L</div>
+                <div>
+                  <b>LinkedIn</b><span>Posts, newsletters, updates</span>
+                </div>
+              </a>
+              <a class="step" href="#">
+                <div class="num">G</div>
+                <div><b>GitHub</b><span>Projects and learning repos</span></div>
+              </a>
+              <a class="step" href="#">
+                <div class="num">W</div>
+                <div>
+                  <b>Workshops</b><span>Corporate / college sessions</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="hero-actions" style="margin-top: 14px">
+              <a class="btn" href="#top"
+                >Back to top <span aria-hidden="true">↑</span></a
+              >
+              <a class="btn primary" href="#projects"
+                >See my work <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="foot container">
+        © <span id="year"></span> Ankit Tripathi • Built with glassmorphism +
+        clean motion •
+        <span style="color: rgba(255, 122, 24, 0.85)">AnkitTripathiDev</span>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
   </body>
 </html>

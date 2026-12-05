@@ -1,0 +1,58 @@
+# Workflow Name
+name: Deploy Static Site
+
+# Workflow Triggers
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+# Permissions
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Prevent Concurrent Deployments
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+# Jobs
+jobs:
+  deploy:
+    name: Deploy to GitHub Pages
+
+    # GitHub Pages Environment
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    # Runner
+    runs-on: ubuntu-latest
+
+    # Steps
+    steps:
+      # Step 1: Checkout Repository
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      # Step 2: Configure GitHub Pages
+      - name: Setup GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      # Step 3: Upload Website Files
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: "." # Location of your static files
+
+      # Step 4: Deploy Website
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
